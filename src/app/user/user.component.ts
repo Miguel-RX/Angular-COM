@@ -7,10 +7,8 @@ import { UserDeleteComponent } from "./user-delete/user-delete.component";
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [UserListComponent],
+  imports: [UserListComponent], //N
   templateUrl: './user.component.html',
-  styleUrl: './user.component.css'
+  styleUrls: ['./user.component.css']
 })
-export class UserComponent {
-
-}
+export class UserComponent {}

@@ -1,10 +1,16 @@
+h1 {
+    text-align: center;
+    box-shadow: 1px;
+    margin-top: 1rem;
+}
+
 table {
-    margin-left: 1%;
-    margin-right: 1%;
-    width: 98%;
+    margin: 2rem auto;
+    width: 110rem;
 }
 
 button {
-    background-color: blueviolet;
-    
+    width: 10rem;
+    margin-left: 6rem;
+    margin-bottom: 1rem;
 }

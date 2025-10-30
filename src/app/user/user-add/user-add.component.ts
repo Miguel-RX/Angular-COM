@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UserInterface } from '../user-list/UserInterface';
+import Swal, { SweetAlertIcon } from 'sweetalert2'
 
 @Component({
   selector: 'app-user-add',
@@ -18,6 +19,10 @@ export class UserAddComponent {
     name: new FormControl(''),
     lastname: new FormControl('')
   });
+
+   navigateTo(path: string){
+    this.router.navigate(["/"]);
+  }
 
   newUser: UserInterface = {
     id: 0,
@@ -36,14 +41,39 @@ export class UserAddComponent {
 
     this.http.post("http://localhost:8080/api/user", this.newUser).subscribe(resultado => {
         console.log(resultado)
+        this.showAlert("success", "se guardó correctamente");
       });
     
-
     //pe
-
-      this.router.navigate(["/"])
-
-      //pe
+      //this.router.navigate(["/"])
+    //pe
   }
+
+  showAlert(status: SweetAlertIcon, message: string){
+  
+      const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 1500,
+        timerProgressBar: true,
+        didOpen: (toast) => { 
+        toast.onmouseenter = Swal.stopTimer;
+        toast.onmouseleave = Swal.resumeTimer;
+      },
+  
+      didClose: () => {
+  
+        this.router.navigate(["/"])
+  
+      }
+  
+    })
+    Toast.fire({
+      icon: status,
+      title: message
+    });
+  
+    }
 
 }

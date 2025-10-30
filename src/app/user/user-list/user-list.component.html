@@ -1,20 +1,31 @@
-<p>user-list works!</p>
-<table>
+<app-user-list></app-user-list>
+<h1>FORMULARIO</h1>
+<table class="table table-bordered">
+  <thead class="table-dark">
     <tr>
-        <th>Id</th>
-        <th>Name</th>
-        <th>Lastname</th>
+      <th>Id</th>
+      <th>Name</th>
+      <th>Lastname</th>
+      <th>Acción</th>
     </tr>
+  </thead>
 
-    @for (user of Users ; track user.id) {
-        <tr>
-            <td>{{ user.id }}</td>
-            <td>{{ user.name }}</td>
-            <td>{{ user.lastname }}</td>
-    </tr>
-} @empty {
+  <tbody>
+    @for (user of (Users | async); track user.id) {
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.lastname }}</td>
 
-}
-
+        <td>
+            <a href="/user/update/{{ user.id }}"> Editar </a>  | 
+            <button class="btn btn-link" (click)="deleteUser(user.id)">Eliminar</button>
+        </td>
+      </tr>
+    } @empty {
+    }
+  </tbody>
 </table>
-<!--<button (click)="addUser()" class="btn btn-primary">Agregar Usuario</button>-->
+
+<!--<button class="btn btn-primary" (click)="navigateTo('/user/add')">Nuevo Usuario</button>-->
+<button type="button" class="btn btn-outline-primary" (click)="showAlert('success', 'Redirigiendo')">Agregar nuevo Usuario</button>
